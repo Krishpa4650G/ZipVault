@@ -1,0 +1,383 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Machined Obsidian + Emerald Design Tokens -->
+    <Color x:Key="CanvasBgColor">#07090E</Color>
+    <Color x:Key="BezelShellColor">#0D1119</Color>
+    <Color x:Key="BezelBorderColor">#1C2432</Color>
+    <Color x:Key="SurfaceBgColor">#121722</Color>
+    <Color x:Key="SurfaceBorderColor">#263042</Color>
+    <Color x:Key="SurfaceElevatedColor">#182030</Color>
+    <Color x:Key="BorderFocusColor">#38BDF8</Color>
+
+    <Color x:Key="TextPrimaryColor">#F4F6FA</Color>
+    <Color x:Key="TextSecondaryColor">#9CA7BA</Color>
+    <Color x:Key="TextMutedColor">#647087</Color>
+
+    <Color x:Key="EmeraldAccentColor">#10B981</Color>
+    <Color x:Key="EmeraldHoverColor">#34D399</Color>
+    <Color x:Key="EmeraldDeepTextColor">#031F15</Color>
+    <Color x:Key="CyanAccentColor">#2DD4BF</Color>
+    <Color x:Key="StepActiveBgColor">#102420</Color>
+    <Color x:Key="StepDestBgColor">#0E1F2D</Color>
+
+    <Color x:Key="BadgeSuccessBgColor">#112D24</Color>
+    <Color x:Key="BadgeSuccessFgColor">#6EE7B7</Color>
+    <Color x:Key="BadgeWarnBgColor">#2D2210</Color>
+    <Color x:Key="BadgeWarnFgColor">#FCD34D</Color>
+    <Color x:Key="BadgeDangerBgColor">#32171D</Color>
+    <Color x:Key="BadgeDangerFgColor">#FDA4AF</Color>
+
+    <SolidColorBrush x:Key="CanvasBg" Color="{StaticResource CanvasBgColor}" />
+    <SolidColorBrush x:Key="BezelShellBg" Color="{StaticResource BezelShellColor}" />
+    <SolidColorBrush x:Key="BezelBorder" Color="{StaticResource BezelBorderColor}" />
+    <SolidColorBrush x:Key="SurfaceBg" Color="{StaticResource SurfaceBgColor}" />
+    <SolidColorBrush x:Key="SurfaceBorder" Color="{StaticResource SurfaceBorderColor}" />
+    <SolidColorBrush x:Key="SurfaceElevated" Color="{StaticResource SurfaceElevatedColor}" />
+    <SolidColorBrush x:Key="BorderFocus" Color="{StaticResource BorderFocusColor}" />
+
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMutedColor}" />
+
+    <SolidColorBrush x:Key="EmeraldAccent" Color="{StaticResource EmeraldAccentColor}" />
+    <SolidColorBrush x:Key="EmeraldHover" Color="{StaticResource EmeraldHoverColor}" />
+    <SolidColorBrush x:Key="EmeraldDeepText" Color="{StaticResource EmeraldDeepTextColor}" />
+    <SolidColorBrush x:Key="StepActiveBg" Color="{StaticResource StepActiveBgColor}" />
+    <SolidColorBrush x:Key="StepDestBg" Color="{StaticResource StepDestBgColor}" />
+
+    <SolidColorBrush x:Key="BadgeSuccessBg" Color="{StaticResource BadgeSuccessBgColor}" />
+    <SolidColorBrush x:Key="BadgeSuccessFg" Color="{StaticResource BadgeSuccessFgColor}" />
+    <SolidColorBrush x:Key="BadgeWarnBg" Color="{StaticResource BadgeWarnBgColor}" />
+    <SolidColorBrush x:Key="BadgeWarnFg" Color="{StaticResource BadgeWarnFgColor}" />
+    <SolidColorBrush x:Key="BadgeDangerBg" Color="{StaticResource BadgeDangerBgColor}" />
+    <SolidColorBrush x:Key="BadgeDangerFg" Color="{StaticResource BadgeDangerFgColor}" />
+
+    <LinearGradientBrush x:Key="ProgressAccentBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#10B981" Offset="0" />
+        <GradientStop Color="#2DD4BF" Offset="0.65" />
+        <GradientStop Color="#38BDF8" Offset="1" />
+    </LinearGradientBrush>
+
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+    <!-- Accessible Keyboard Focus Ring -->
+    <Style x:Key="FlatFocusVisual">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Margin="-2"
+                            BorderBrush="{StaticResource BorderFocus}"
+                            BorderThickness="2"
+                            CornerRadius="8" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Double-Bezel Outer Machined Shell -->
+    <Style x:Key="BezelOuter" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BezelShellBg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BezelBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="5" />
+    </Style>
+
+    <!-- Double-Bezel Inner Core -->
+    <Style x:Key="BezelInner" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource SurfaceBg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SurfaceBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="11" />
+        <Setter Property="Padding" Value="18" />
+    </Style>
+
+    <!-- Primary Pill CTA Button with Haptic Hover -->
+    <Style x:Key="PrimaryPillButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource EmeraldAccent}" />
+        <Setter Property="Foreground" Value="{StaticResource EmeraldDeepText}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Padding" Value="18,11" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FlatFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="10"
+                            Padding="{TemplateBinding Padding}"
+                            RenderTransformOrigin="0.5,0.5">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource EmeraldHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.985" ScaleY="0.985" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="#252D3D" />
+                            <Setter Property="Foreground" Value="#6B778D" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Secondary Sleek Pill/Rounded Button -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevated}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SurfaceBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FlatFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#222B3F" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#4B5B78" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Clean Dark TextBox -->
+    <Style x:Key="FlatTextBox" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource SurfaceElevated}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="CaretBrush" Value="{StaticResource EmeraldHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SurfaceBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="11,8" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FlatFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="7">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="2,0" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Dark CheckBox -->
+    <Style x:Key="DarkCheckBox" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FlatFocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="Box"
+                                Width="18"
+                                Height="18"
+                                CornerRadius="5"
+                                Background="{StaticResource SurfaceElevated}"
+                                BorderBrush="{StaticResource SurfaceBorder}"
+                                BorderThickness="1.5"
+                                Margin="0,1,10,0"
+                                VerticalAlignment="Top">
+                            <Path x:Name="CheckMark"
+                                  Data="M3.5,8.5 L7,12 L13.5,4.5"
+                                  Stroke="{StaticResource EmeraldDeepText}"
+                                  StrokeThickness="2.2"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Visibility="Collapsed" />
+                        </Border>
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource EmeraldAccent}" />
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource EmeraldAccent}" />
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource EmeraldHover}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Dark ComboBox (Full Custom Template so Aero2 never bleeds light gray/blue) -->
+    <Style x:Key="DarkComboBoxToggle" TargetType="ToggleButton">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ClickMode" Value="Press" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd"
+                            Background="{StaticResource SurfaceElevated}"
+                            BorderBrush="{StaticResource SurfaceBorder}"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Padding="11,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Path Grid.Column="1"
+                                  Data="M0,0 L4,4 L8,0"
+                                  Stroke="{StaticResource TextSecondary}"
+                                  StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  VerticalAlignment="Center"
+                                  Margin="10,0,2,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BorderFocus}" />
+                            <Setter TargetName="Bd" Property="Background" Value="#1E283C" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource EmeraldAccent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DarkComboBox" TargetType="ComboBox">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FlatFocusVisual}" />
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="OverridesDefaultStyle" Value="True" />
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ComboBoxItem">
+                                <Border x:Name="ItemBd"
+                                        Background="Transparent"
+                                        CornerRadius="5"
+                                        Padding="10,7"
+                                        Margin="0,1">
+                                    <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsHighlighted" Value="True">
+                                        <Setter TargetName="ItemBd" Property="Background" Value="#222C40" />
+                                        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="ItemBd" Property="Background" Value="{StaticResource BadgeSuccessBg}" />
+                                        <Setter Property="Foreground" Value="{StaticResource BadgeSuccessFg}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton Style="{StaticResource DarkComboBoxToggle}"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <ContentPresenter IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          Margin="12,8,30,8"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"
+                                          TextElement.Foreground="{StaticResource TextPrimary}" />
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PopupAnimation="Fade">
+                            <Border MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Margin="0,4,0,0"
+                                    Background="{StaticResource SurfaceBg}"
+                                    BorderBrush="{StaticResource SurfaceBorder}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="4">
+                                <ScrollViewer SnapsToDevicePixels="True">
+                                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Glowing Gradient ProgressBar -->
+    <Style x:Key="FlatProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="10" />
+        <Setter Property="Foreground" Value="{StaticResource ProgressAccentBrush}" />
+        <Setter Property="Background" Value="{StaticResource SurfaceElevated}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <Border x:Name="PART_Track"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{StaticResource BezelBorder}"
+                                BorderThickness="1"
+                                CornerRadius="5" />
+                        <Border x:Name="PART_Indicator"
+                                HorizontalAlignment="Left"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="5" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

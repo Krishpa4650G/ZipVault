@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ZipVault.App/ZipVault.App.csproj" />
+    <Project Path="src/ZipVault.Core/ZipVault.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZipVault.App.Tests/ZipVault.App.Tests.csproj" />
+    <Project Path="tests/ZipVault.Core.Tests/ZipVault.Core.Tests.csproj" />
+  </Folder>
+</Solution>

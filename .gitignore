@@ -1,0 +1,10 @@
+.vs/
+.vscode/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.zipvault-part
+*.vhdx
+artifacts/
