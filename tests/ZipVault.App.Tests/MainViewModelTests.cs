@@ -83,6 +83,8 @@ public sealed class MainViewModelTests : IDisposable
         Assert.Equal("0 B (deleted)", vm.ZipRemainingText);
         Assert.Equal(outDir, openedFolder);
         Assert.False(vm.IsDestructiveConfirmed);
+        vm.IsDestructiveConfirmed = true;
+        Assert.False(vm.StartExtractCommand.CanExecute(null)); // Deleted archive cannot be re-run
         Assert.NotEmpty(vm.ActivityLog);
 
         string logExport = Path.Combine(_tempDir, "diag.txt");

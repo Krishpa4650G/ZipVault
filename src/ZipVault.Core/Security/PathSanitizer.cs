@@ -10,10 +10,13 @@ public static class PathSanitizer
 {
     private static readonly HashSet<string> ReservedDeviceNames = new(StringComparer.OrdinalIgnoreCase)
     {
-        "CON", "PRN", "AUX", "NUL",
+        "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$",
         "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
         "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
     };
+
+    private static readonly HashSet<char> InvalidSegmentChars =
+        [.. Path.GetInvalidFileNameChars()];
 
     public static bool IsSymlink(uint externalAttributes)
     {
@@ -91,6 +94,17 @@ public static class PathSanitizer
                     "INVALID_PATH_SEGMENT");
             }
 
+            foreach (char ch in seg)
+            {
+                if (InvalidSegmentChars.Contains(ch))
+                {
+                    throw new ZipSecurityException(
+                        $"Path segment '{seg}' contains invalid character '{ch}'.",
+                        rawEntryPath,
+                        "INVALID_PATH_CHAR");
+                }
+            }
+
             int dotIdx = seg.IndexOf('.');
             string baseName = dotIdx >= 0 ? seg[..dotIdx] : seg;
             if (ReservedDeviceNames.Contains(baseName))
@@ -130,5 +144,44 @@ public static class PathSanitizer
         return fullPath.StartsWith(@"\\", StringComparison.Ordinal)
             ? string.Concat(@"\\?\UNC\", fullPath.AsSpan(2))
             : string.Concat(@"\\?\", fullPath);
+    }
+
+    /// <summary>
+    /// Verifies no existing ancestor directory between <paramref name="destinationRoot"/> and
+    /// <paramref name="resolvedTargetPath"/> is an NTFS junction or symlink reparse point.
+    /// </summary>
+    public static void EnsureNoReparsePointAncestors(string destinationRoot, string resolvedTargetPath)
+    {
+        string normalizedRoot = Path.GetFullPath(destinationRoot)
+            .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+
+        string cleanTarget = resolvedTargetPath.StartsWith(@"\\?\UNC\", StringComparison.Ordinal)
+            ? @"\\" + resolvedTargetPath[8..]
+            : resolvedTargetPath.StartsWith(@"\\?\", StringComparison.Ordinal)
+                ? resolvedTargetPath[4..]
+                : resolvedTargetPath;
+
+        string? current = Path.GetDirectoryName(cleanTarget);
+        while (!string.IsNullOrEmpty(current) && current.Length >= normalizedRoot.Length)
+        {
+            if (Directory.Exists(current))
+            {
+                FileAttributes attrs = File.GetAttributes(current);
+                if ((attrs & FileAttributes.ReparsePoint) != 0)
+                {
+                    throw new ZipSecurityException(
+                        $"Existing directory '{current}' is a symlink or junction reparse point.",
+                        resolvedTargetPath,
+                        "REPARSE_ESCAPE_BLOCKED");
+                }
+            }
+
+            if (string.Equals(current.TrimEnd(Path.DirectorySeparatorChar), normalizedRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                break;
+            }
+
+            current = Path.GetDirectoryName(current);
+        }
     }
 }

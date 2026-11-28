@@ -49,6 +49,11 @@ public static class PreflightAnalyzer
         ArgumentException.ThrowIfNullOrWhiteSpace(archivePath);
         ArgumentException.ThrowIfNullOrWhiteSpace(destinationRoot);
 
+        if (new FileInfo(archivePath).IsReadOnly)
+        {
+            throw new UnauthorizedAccessException($"Source archive '{archivePath}' is marked Read-Only and cannot be shrunk in place.");
+        }
+
         (ulong availableBytes, string driveFormat) = QueryDestinationDrive(destinationRoot);
 
         using var stream = new FileStream(
@@ -87,6 +92,9 @@ public static class PreflightAnalyzer
             .ToArray();
 
         var planned = new List<PlannedEntry>(sorted.Length);
+        var seenTargets = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        string fullArchivePath = string.IsNullOrWhiteSpace(archivePath) ? string.Empty : Path.GetFullPath(archivePath);
+        string normalizedDestRoot = Path.GetFullPath(destinationRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
         ulong totalUncompressed = 0;
         ulong largestEntry = 0;
         ulong prevPayloadEnd = 0;
@@ -112,6 +120,47 @@ public static class PreflightAnalyzer
             }
 
             string resolvedPath = PathSanitizer.SanitizeAndResolve(destinationRoot, entry);
+            string plainTarget = resolvedPath.StartsWith(@"\\?\UNC\", StringComparison.Ordinal)
+                ? @"\\" + resolvedPath[8..]
+                : resolvedPath.StartsWith(@"\\?\", StringComparison.Ordinal)
+                    ? resolvedPath[4..]
+                    : resolvedPath;
+
+            if (!entry.IsDirectory && fullArchivePath.Length > 0 && string.Equals(plainTarget, fullArchivePath, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ZipSecurityException(
+                    "Archive entry targets the source .zip archive path itself.",
+                    entry.RawFileName,
+                    "SELF_OVERWRITE_BLOCKED");
+            }
+
+            if (seenTargets.TryGetValue(plainTarget, out bool existingIsDir))
+            {
+                if (!entry.IsDirectory || !existingIsDir)
+                {
+                    throw new ZipFormatException(
+                        $"Duplicate or colliding case-insensitive target path '{entry.RawFileName}'.",
+                        entry.RawFileName,
+                        "PATH_COLLISION");
+                }
+            }
+            else
+            {
+                seenTargets[plainTarget] = entry.IsDirectory;
+            }
+
+            string? ancestor = Path.GetDirectoryName(plainTarget);
+            while (!string.IsNullOrEmpty(ancestor) && ancestor.Length > normalizedDestRoot.Length)
+            {
+                if (seenTargets.TryGetValue(ancestor, out bool ancestorIsDir) && !ancestorIsDir)
+                {
+                    throw new ZipFormatException(
+                        $"Entry '{entry.RawFileName}' collides with a file at parent path '{ancestor}'.",
+                        entry.RawFileName,
+                        "PATH_COLLISION");
+                }
+                ancestor = Path.GetDirectoryName(ancestor);
+            }
 
             if (isFat32 && !entry.IsDirectory && entry.UncompressedSize > Fat32MaxFileSizeBytes)
             {

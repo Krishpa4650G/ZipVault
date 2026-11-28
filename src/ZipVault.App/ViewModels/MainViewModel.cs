@@ -33,6 +33,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _isDestructiveConfirmed;
     private bool _isExtracting;
     private bool _isPaused;
+    private bool _hasCompletedCurrentArchive;
     private bool _openDestinationOnComplete = true;
     private int _safetyReserveMb = 256;
     private FileConflictPolicy _selectedConflictPolicy = FileConflictPolicy.Overwrite;
@@ -95,6 +96,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             if (SetProperty(ref _archivePath, value))
             {
                 IsDestructiveConfirmed = false;
+                _hasCompletedCurrentArchive = false;
                 if (!string.IsNullOrWhiteSpace(value) && string.IsNullOrWhiteSpace(DestinationPath))
                 {
                     string? dir = Path.GetDirectoryName(value);
@@ -528,7 +530,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             ExtractionStatusBanner = $"Extracted {result.ExtractedEntries:N0} entries and reclaimed {BytesFormatter.Format(result.OriginalArchiveBytes)}.";
             AppendLog(ExtractionStatusBanner);
 
+            _hasCompletedCurrentArchive = true;
             IsDestructiveConfirmed = false;
+            StartExtractCommand.RaiseCanExecuteChanged();
 
             if (OpenDestinationOnComplete && Directory.Exists(destinationFolder))
             {
@@ -596,6 +600,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool CanStartExtract() =>
         !IsExtracting
         && !IsScanning
+        && !_hasCompletedCurrentArchive
+        && File.Exists(ArchivePath)
         && CurrentReport is { HasEnoughSpace: true }
         && IsDestructiveConfirmed
         && !HasPreflightError;

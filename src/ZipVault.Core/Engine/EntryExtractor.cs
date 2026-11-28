@@ -121,6 +121,7 @@ public static class EntryExtractor
                 throw new CrcMismatchException(entry.RawFileName, entry.ExpectedCrc32, actualCrc);
             }
 
+            ClearReadOnlyIfExists(targetPath);
             File.Move(tempPartPath, targetPath, overwrite: true);
             File.SetLastWriteTimeUtc(targetPath, entry.LastModifiedUtc.UtcDateTime);
             succeeded = true;
@@ -184,6 +185,23 @@ public static class EntryExtractor
         try
         {
             Directory.SetLastWriteTimeUtc(path, utcTime);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
+
+    private static void ClearReadOnlyIfExists(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                FileAttributes attrs = File.GetAttributes(path);
+                if ((attrs & FileAttributes.ReadOnly) != 0)
+                {
+                    File.SetAttributes(path, attrs & ~FileAttributes.ReadOnly);
+                }
+            }
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }

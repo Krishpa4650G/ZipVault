@@ -1,4 +1,5 @@
 using ZipVault.Core.Exceptions;
+using ZipVault.Core.Security;
 
 namespace ZipVault.Core.Engine;
 
@@ -220,6 +221,7 @@ public static class ReverseTruncateExtractor
                 cancellationToken.ThrowIfCancellationRequested();
 
                 PlannedEntry planned = entries[i];
+                PathSanitizer.EnsureNoReparsePointAncestors(report.DestinationRoot, planned.ResolvedTargetPath);
                 ulong entryNeed = planned.Entry.IsDirectory
                     ? report.SafetyReserveBytes
                     : PreflightAnalyzer.SaturatingAdd(planned.Entry.UncompressedSize, report.SafetyReserveBytes);

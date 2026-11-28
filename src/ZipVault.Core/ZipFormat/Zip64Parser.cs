@@ -151,6 +151,15 @@ public static class Zip64Parser
                 "INVALID_LOCAL_HEADER");
         }
 
+        ushort lfhMethod = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(8, 2));
+        if (lfhMethod != entry.CompressionMethod)
+        {
+            throw new ZipFormatException(
+                $"Local File Header compression method ({lfhMethod}) mismatches Central Directory ({entry.CompressionMethod}).",
+                entry.RawFileName,
+                "INVALID_LOCAL_HEADER");
+        }
+
         ushort fileNameLen = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(26, 2));
         ushort extraLen = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(28, 2));
 
@@ -339,6 +348,7 @@ public static class Zip64Parser
                     $"Unexpected Central Directory entry signature 0x{signature:X8} at index {i}.");
             }
 
+            byte hostOs = header[5];
             ushort flag = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(8, 2));
             ushort method = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(10, 2));
             ushort dosTime = BinaryPrimitives.ReadUInt16LittleEndian(header.Slice(12, 2));
@@ -412,8 +422,10 @@ public static class Zip64Parser
             }
 
             bool hasDirSuffix = rawFileName.EndsWith('/') || rawFileName.EndsWith('\\');
-            bool hasDosDirAttr = (externalAttrs & 0x10) != 0 && uncompSize == 0;
-            bool isDirectory = hasDirSuffix || hasDosDirAttr;
+            bool isDosHost = hostOs is 0 or 10 or 11 or 14;
+            bool hasDosDirAttr = isDosHost && (externalAttrs & 0x10) != 0 && uncompSize == 0;
+            bool hasUnixDirAttr = hostOs == 3 && ((externalAttrs >> 16) & 0xF000U) == 0x4000U && uncompSize == 0;
+            bool isDirectory = hasDirSuffix || hasDosDirAttr || hasUnixDirAttr;
 
             entries.Add(new ZipEntryInfo(
                 RawFileName: rawFileName,
