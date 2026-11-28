@@ -20,11 +20,15 @@ Normally, if you have a **100 GB `.zip` file**, Windows needs **~200 GB of free 
 
 ## First-Time Setup & How to Run
 
-### Requirements
-- **Windows 10 or Windows 11** (64-bit)
-- **.NET 10 SDK** (or **.NET 10 Desktop Runtime** if running a published `.exe`)
+### Option 1: Download Prebuilt App (Easiest — Windows 10/11 64-bit)
+No coding tools or .NET installation needed:
+1. Go to the **[Latest Release](https://github.com/Krishpa4650G/ZipVault/releases/latest)** on GitHub.
+2. Under **Assets**, download **`ZipVault.exe`**.
+3. Double-click **`ZipVault.exe`** to start extracting.
 
-### Build & Launch from Source
+### Option 2: Build & Launch from Source
+**Requirements:** Windows 10 or Windows 11 (64-bit) and **.NET 10 SDK**.
+
 Open PowerShell and run:
 
 ```powershell
